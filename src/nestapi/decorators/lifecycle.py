@@ -68,9 +68,7 @@ def Catch(*exceptions: type[Exception]) -> Callable[[type[Any]], type[Any]]:
 
 def get_guards_metadata(target: Any) -> tuple[type[CanActivate] | CanActivate, ...]:
     """Return guards attached to a controller class or method."""
-    guards: tuple[type[CanActivate] | CanActivate, ...] = getattr(
-        target, GUARDS_METADATA_KEY, ()
-    )
+    guards: tuple[type[CanActivate] | CanActivate, ...] = getattr(target, GUARDS_METADATA_KEY, ())
     return guards
 
 

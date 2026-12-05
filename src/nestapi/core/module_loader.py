@@ -48,9 +48,7 @@ class ModuleRef:
         return self.module_cls.__name__
 
 
-def _normalize_provider(
-    provider: Provider, owner_module: ModuleRef
-) -> ProviderBinding:
+def _normalize_provider(provider: Provider, owner_module: ModuleRef) -> ProviderBinding:
     if isinstance(provider, ValueProvider):
         return ProviderBinding(
             token=provider.provide,
@@ -67,9 +65,7 @@ def _normalize_provider(
         )
     if isinstance(provider, ClassProvider):
         injectable_meta = get_injectable_metadata(provider.use_class)
-        scope = provider.scope or (
-            injectable_meta.scope if injectable_meta else Scope.SINGLETON
-        )
+        scope = provider.scope or (injectable_meta.scope if injectable_meta else Scope.SINGLETON)
         return ProviderBinding(
             token=provider.provide,
             provider=provider,

@@ -90,9 +90,7 @@ class Application:
         self._global_interceptors.extend(interceptors)
         return self
 
-    def use_global_filters(
-        self, *filters: type[ExceptionFilter] | ExceptionFilter
-    ) -> Application:
+    def use_global_filters(self, *filters: type[ExceptionFilter] | ExceptionFilter) -> Application:
         """Register exception filters applied to every route in the application."""
         self._global_filters.extend(filters)
         return self
@@ -174,14 +172,10 @@ class AppFactory:
                     if isinstance(inst, OnApplicationShutdown):
                         await inst.on_application_shutdown()
 
-        fastapi_app = FastAPI(
-            title=title, version=version, lifespan=_lifespan, **fastapi_kwargs
-        )
+        fastapi_app = FastAPI(title=title, version=version, lifespan=_lifespan, **fastapi_kwargs)
 
         @fastapi_app.exception_handler(HttpException)
-        async def _http_exception_handler(
-            _request: Request, exc: HttpException
-        ) -> JSONResponse:
+        async def _http_exception_handler(_request: Request, exc: HttpException) -> JSONResponse:
             return JSONResponse(
                 status_code=exc.status_code,
                 content=exc.to_dict(),

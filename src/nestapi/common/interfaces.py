@@ -101,9 +101,7 @@ class MiddlewareConsumer:
     def __init__(self) -> None:
         self._configs: list[MiddlewareConfig] = []
 
-    def apply(
-        self, *middlewares: type[NestMiddleware] | NestMiddleware
-    ) -> MiddlewareRouteBuilder:
+    def apply(self, *middlewares: type[NestMiddleware] | NestMiddleware) -> MiddlewareRouteBuilder:
         """Register one or more middlewares to be applied."""
         config = MiddlewareConfig(middlewares=middlewares)
         self._configs.append(config)

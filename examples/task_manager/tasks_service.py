@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from nestapi import Injectable, NotFoundException
+from nestapi_framework import Injectable, NotFoundException
 
 from .schemas import CreateTaskDto, TaskOut, UpdateTaskDto
 

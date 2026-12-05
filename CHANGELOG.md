@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0] - 2026-12-05
 
 ### Added
+- Initial public release of **NestAPI** (`nestapi-framework` on PyPI, `nestapi_framework` import package).
 - **Modular Architecture (`@Module`)**: Full module graph resolution, provider encapsulation, re-exports, and circular module dependency detection.
 - **IoC Dependency Injection Container (`@Injectable`)**: Type-hint-driven constructor injection supporting `Scope.SINGLETON`, `Scope.REQUEST`, and `Scope.TRANSIENT`, plus `ClassProvider`, `ValueProvider`, `FactoryProvider`, and ABC/interface binding.
 - **Class-Based Controllers & Routing (`@Controller`)**: `@Get`, `@Post`, `@Put`, `@Patch`, `@Delete` decorators preserving full FastAPI parameter injection and OpenAPI/Swagger schema generation.

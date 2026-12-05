@@ -5,7 +5,7 @@ from abc import ABC, abstractmethod
 import pytest
 from fastapi.testclient import TestClient
 
-from nestapi import (
+from nestapi_framework import (
     AppFactory,
     CircularDependencyException,
     ClassProvider,

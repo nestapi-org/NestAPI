@@ -4,7 +4,17 @@ from fastapi import Header, Query, Request, Response
 from fastapi.testclient import TestClient
 from pydantic import BaseModel, Field
 
-from nestapi import AppFactory, Controller, Delete, Get, Injectable, Module, Patch, Post, Put
+from nestapi_framework import (
+    AppFactory,
+    Controller,
+    Delete,
+    Get,
+    Injectable,
+    Module,
+    Patch,
+    Post,
+    Put,
+)
 
 
 class ItemCreate(BaseModel):

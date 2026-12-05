@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from nestapi import AppFactory, MiddlewareConsumer, Module, NestModule
+from nestapi_framework import AppFactory, MiddlewareConsumer, Module, NestModule
 
 from .auth import RequestIdMiddleware
 from .tasks_module import TasksModule

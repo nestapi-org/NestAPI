@@ -8,7 +8,7 @@
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Typed: PEP 561](https://img.shields.io/badge/typing-PEP%20561%20(py.typed)-3178C6?style=flat-square)](src/nestapi/py.typed)
+[![Typed: PEP 561](https://img.shields.io/badge/typing-PEP%20561%20(py.typed)-3178C6?style=flat-square)](src/nestapi_framework/py.typed)
 [![Ruff](https://img.shields.io/badge/linter-ruff-D7FF64?style=flat-square&logo=ruff&logoColor=black)](https://docs.astral.sh/ruff/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-black?style=flat-square)](LICENSE)
 
@@ -22,7 +22,7 @@
 
 It brings a structured, modular architecture, a type-hint-driven **Inversion of Control (IoC) Dependency Injection** container, class-based controllers, AOP lifecycle hooks (Guards, Interceptors, Exception Filters, Middlewares), a **Prisma ORM** data layer, **Request-Scoped DataLoaders**, and **Structured Concurrency** to Python — while preserving 100% compatibility with FastAPI's native OpenAPI/Swagger ecosystem.
 
-NestAPI ships with a PEP 561 [`py.typed`](src/nestapi/py.typed) marker, providing full static type-checking (`mypy --strict` / `pyright`) and IDE autocomplete out of the box.
+NestAPI ships with a PEP 561 [`py.typed`](src/nestapi_framework/py.typed) marker, providing full static type-checking (`mypy --strict` / `pyright`) and IDE autocomplete out of the box.
 
 ---
 
@@ -60,10 +60,10 @@ FastAPI excels at speed and OpenAPI generation, but large teams often end up inv
 
 ```bash
 # Core framework
-pip install nestapi
+pip install nestapi-framework
 
 # With Prisma ORM support
-pip install "nestapi[prisma]"
+pip install "nestapi-framework[prisma]"
 ```
 
 **Requirements:** Python `3.11+`
@@ -73,7 +73,7 @@ pip install "nestapi[prisma]"
 ## 5. Quick Start
 
 ```python
-from nestapi import AppFactory, Controller, Get, Injectable, Module
+from nestapi_framework import AppFactory, Controller, Get, Injectable, Module
 
 
 @Injectable()
@@ -117,7 +117,7 @@ NestAPI controllers support all native FastAPI parameter types (`Query`, `Header
 
 ```python
 from fastapi import Header, Query, Response
-from nestapi import (
+from nestapi_framework import (
     ApiResponse,
     BaseDTO,
     Controller,
@@ -185,7 +185,7 @@ Class-based middlewares implement `NestMiddleware` and are bound to specific rou
 ```python
 from collections.abc import Awaitable, Callable
 from fastapi import Request, Response
-from nestapi import Injectable, MiddlewareConsumer, Module, NestMiddleware, NestModule
+from nestapi_framework import Injectable, MiddlewareConsumer, Module, NestMiddleware, NestModule
 
 
 @Injectable()
@@ -210,7 +210,7 @@ class AppModule(NestModule):
         consumer.apply(TimingMiddleware).for_routes(UsersController, "/health")
 ```
 
-> **Note:** NestAPI also automatically registers [`RequestContextMiddleware`](src/nestapi/concurrency/context.py) as the outermost ASGI middleware, initializing `RequestContext` (`request_id`, `user`, `db_transaction`, `query_metrics`) and propagating `X-Request-ID` on every request.
+> **Note:** NestAPI also automatically registers [`RequestContextMiddleware`](src/nestapi_framework/concurrency/context.py) as the outermost ASGI middleware, initializing `RequestContext` (`request_id`, `user`, `db_transaction`, `query_metrics`) and propagating `X-Request-ID` on every request.
 
 ---
 
@@ -227,7 +227,7 @@ class AppModule(NestModule):
 | `AppFactory.create(AppModule)` | Boots the module graph, DI container, lifespan hooks & FastAPI |
 | `Application` | Wrapper exposing `get_fastapi_instance()`, `use_global_*()`, `resolve()`, `run()` |
 
-### Data Layer & Optimization (`nestapi.database`)
+### Data Layer & Optimization (`nestapi_framework.database`)
 | Symbol | Description |
 | :--- | :--- |
 | `PrismaModule.for_root(datasource_url, log_queries)` | Dynamic module exporting lifecycle-managed `PrismaService` |
@@ -237,7 +237,7 @@ class AppModule(NestModule):
 | `QueryProfilerInterceptor` | Per-request query counter, timer & N+1 detector |
 | `CursorPageQuery`, `PaginatedResponse[T]` | O(1) cursor-based pagination DTOs |
 
-### Strict Typing & Concurrency (`nestapi.typing`, `nestapi.concurrency`)
+### Strict Typing & Concurrency (`nestapi_framework.typing`, `nestapi_framework.concurrency`)
 | Symbol | Description |
 | :--- | :--- |
 | `BaseDTO`, `ImmutableDTO` | Strict Pydantic v2 DTOs with `camelCase` JSON aliasing |

@@ -3,16 +3,16 @@ requires = ["hatchling>=1.21.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "nestapi"
+name = "nestapi-framework"
 version = "0.1.0"
-description = "An enterprise-grade, NestJS-inspired OOP framework built on top of FastAPI with IoC Dependency Injection, modular architecture, and AOP lifecycle hooks."
+description = "An enterprise-grade, NestJS-inspired OOP framework built on top of FastAPI with IoC Dependency Injection, modular architecture, Prisma ORM, and AOP lifecycle hooks."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
 authors = [
-    { name = "NestAPI Contributors" }
+    { name = "Shakib", email = "dev.shakib6@gmail.com" }
 ]
-keywords = ["fastapi", "nestjs", "dependency-injection", "ioc", "framework", "oop", "python"]
+keywords = ["fastapi", "nestjs", "dependency-injection", "ioc", "framework", "oop", "python", "prisma"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Environment :: Web Environment",
@@ -34,6 +34,12 @@ dependencies = [
     "typer>=0.12.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/shakib5560/NestAPI"
+Repository = "https://github.com/shakib5560/NestAPI"
+Issues = "https://github.com/shakib5560/NestAPI/issues"
+Changelog = "https://github.com/shakib5560/NestAPI/blob/main/CHANGELOG.md"
+
 [project.optional-dependencies]
 prisma = [
     "prisma>=0.13.0",
@@ -47,10 +53,11 @@ dev = [
 ]
 
 [project.scripts]
-nestapi = "nestapi.cli.main:app"
+nestapi = "nestapi_framework.cli.main:app"
+nestapi-framework = "nestapi_framework.cli.main:app"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/nestapi"]
+packages = ["src/nestapi_framework"]
 
 [tool.ruff]
 target-version = "py311"
@@ -75,7 +82,7 @@ strict = true
 warn_return_any = true
 warn_unused_configs = true
 mypy_path = "src"
-packages = ["nestapi"]
+packages = ["nestapi_framework"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import BaseModel
 
-from nestapi import (
+from nestapi_framework import (
     AppFactory,
     BaseRepository,
     Controller,

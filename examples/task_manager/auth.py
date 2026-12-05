@@ -7,7 +7,7 @@ from typing import Any
 from fastapi import Request, Response
 from fastapi.responses import JSONResponse
 
-from nestapi import (
+from nestapi_framework import (
     CallHandler,
     CanActivate,
     Catch,

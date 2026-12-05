@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from nestapi import Module
+from nestapi_framework import Module
 
 from .auth import ApiKeyGuard, TimingInterceptor
 from .tasks_controller import TasksController

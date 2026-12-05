@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from fastapi import Query
 
-from nestapi import (
+from nestapi_framework import (
     Controller,
     Delete,
     Get,

@@ -8,7 +8,7 @@ from fastapi.exceptions import ResponseValidationError
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from nestapi import (
+from nestapi_framework import (
     ApiResponse,
     AppFactory,
     AsyncTaskRunner,

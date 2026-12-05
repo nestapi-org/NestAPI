@@ -6,7 +6,7 @@ import pytest
 from fastapi.responses import JSONResponse
 from fastapi.testclient import TestClient
 
-from nestapi import (
+from nestapi_framework import (
     AppFactory,
     BaseDataLoader,
     Controller,

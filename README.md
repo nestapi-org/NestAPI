@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/fastapi/fastapi/master/docs/en/docs/img/icon-white.svg" width="0" height="0" alt="" />
+<img src="./nestapi.svg" alt="NestAPI Logo" width="160" />
 
-### ◈ NestAPI
+### NestAPI
 
 [![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=3000&pause=1000&color=E0234E&center=true&vCenter=true&width=560&lines=Enterprise+OOP+Framework+for+FastAPI;NestJS+Architecture+%2B+Python+Type+Safety;Modular+DI+%C2%B7+Prisma+ORM+%C2%B7+Zero+N%2B1)](https://github.com/shakib5560/NestAPI)
 

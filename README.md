@@ -1,16 +1,25 @@
 <div align="center">
 
-<img src="./nestapi.svg" alt="NestAPI Logo" width="160" />
+<h1>
+  <img src="./nestapi.svg" alt="NestAPI Logo" width="52" height="38" align="absmiddle" />&nbsp;&nbsp;NestAPI
+</h1>
 
-### NestAPI
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=16&duration=3000&pause=1000&color=E0234E&center=true&vCenter=true&width=540&lines=Enterprise+OOP+Framework+for+FastAPI;NestJS+Architecture+%2B+Python+Type+Safety;Modular+DI+%C2%B7+Prisma+ORM+%C2%B7+Zero+N%2B1)](https://github.com/shakib5560/NestAPI)
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=3000&pause=1000&color=E0234E&center=true&vCenter=true&width=560&lines=Enterprise+OOP+Framework+for+FastAPI;NestJS+Architecture+%2B+Python+Type+Safety;Modular+DI+%C2%B7+Prisma+ORM+%C2%B7+Zero+N%2B1)](https://github.com/shakib5560/NestAPI)
-
+[![PyPI](https://img.shields.io/pypi/v/nestapi-framework?style=flat-square&color=F0144A&label=PyPI)](https://pypi.org/project/nestapi-framework/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Typed: PEP 561](https://img.shields.io/badge/typing-PEP%20561%20(py.typed)-3178C6?style=flat-square)](src/nestapi_framework/py.typed)
 [![Ruff](https://img.shields.io/badge/linter-ruff-D7FF64?style=flat-square&logo=ruff&logoColor=black)](https://docs.astral.sh/ruff/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-black?style=flat-square)](LICENSE)
+
+<p>
+  <a href="#5-quick-start">Quick Start</a> ·
+  <a href="#6-routing-examples">Routing</a> ·
+  <a href="#7-middleware-documentation">Middleware</a> ·
+  <a href="#8-api-reference">API Reference</a> ·
+  <a href="#9-benchmarks">Benchmarks</a>
+</p>
 
 </div>
 

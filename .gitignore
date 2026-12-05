@@ -26,3 +26,8 @@ htmlcov/
 .vscode/
 .idea/
 .DS_Store
+
+# Docs site
+docs-site/node_modules/
+docs-site/dist/
+docs-site/.astro/

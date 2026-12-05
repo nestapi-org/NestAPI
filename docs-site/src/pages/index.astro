@@ -1,0 +1,1061 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const withBase = (path: string) => `${base}${path.startsWith("/") ? path : `/${path}`}`;
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NestAPI — Enterprise OOP Framework for FastAPI</title>
+    <meta
+      name="description"
+      content="Enterprise-grade, NestJS-inspired OOP framework for FastAPI with modular DI, Prisma ORM, N+1 prevention, and strict Pydantic v2 typing."
+    />
+    <link rel="icon" type="image/svg+xml" href={withBase("/nestapi.svg")} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #09090b;
+        --surface: #111114;
+        --surface-hover: #17171c;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-hover: rgba(255, 255, 255, 0.18);
+        --text: #fafafa;
+        --muted: #a1a1aa;
+        --crimson: #f0144a;
+        --teal: #10b981;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        background: var(--bg);
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      code,
+      pre {
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Navbar */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(14px);
+        background: rgba(9, 9, 11, 0.8);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        font-size: 1rem;
+      }
+
+      .brand img {
+        height: 24px;
+        width: auto;
+      }
+
+      .version-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.12);
+        color: var(--teal);
+        border: 1px solid rgba(16, 185, 129, 0.25);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .nav-cta {
+        padding: 7px 14px;
+        border-radius: 8px;
+        background: var(--text);
+        color: #09090b !important;
+        font-weight: 600;
+        font-size: 0.825rem;
+        transition: opacity 0.2s;
+      }
+
+      .nav-cta:hover {
+        opacity: 0.9;
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        padding: 88px 0 72px;
+        text-align: center;
+      }
+
+      .hero-glow {
+        position: absolute;
+        top: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 560px;
+        height: 320px;
+        background: radial-gradient(
+          circle,
+          rgba(240, 20, 74, 0.16) 0%,
+          rgba(16, 185, 129, 0.08) 45%,
+          transparent 70%
+        );
+        filter: blur(50px);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-logo {
+        height: 64px;
+        width: auto;
+        margin: 0 auto 20px;
+        display: block;
+        animation: floatSlow 6s ease-in-out infinite;
+      }
+
+      @keyframes floatSlow {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-bottom: 24px;
+      }
+
+      .badge-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--teal);
+        box-shadow: 0 0 8px var(--teal);
+      }
+
+      .hero h1 {
+        font-size: clamp(2.6rem, 6vw, 4.5rem);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      .serif-italic {
+        font-family: "Instrument Serif", Georgia, serif;
+        font-style: italic;
+        font-weight: 400;
+        color: #e4e4e7;
+      }
+
+      .hero-sub {
+        max-width: 640px;
+        margin: 0 auto 32px;
+        font-size: 1.075rem;
+        color: var(--muted);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .btn-primary {
+        padding: 12px 22px;
+        border-radius: 10px;
+        background: var(--text);
+        color: #09090b;
+        font-weight: 600;
+        font-size: 0.925rem;
+        transition: transform 0.15s, opacity 0.15s;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        opacity: 0.92;
+      }
+
+      .btn-secondary {
+        padding: 12px 22px;
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+        font-weight: 500;
+        font-size: 0.925rem;
+        transition: border-color 0.2s;
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--border-hover);
+      }
+
+      .install-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 16px;
+        border-radius: 10px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.82rem;
+        color: #d4d4d8;
+        margin-bottom: 44px;
+        cursor: pointer;
+        transition: border-color 0.2s;
+      }
+
+      .install-pill:hover {
+        border-color: var(--border-hover);
+      }
+
+      .copy-hint {
+        color: var(--teal);
+        font-size: 0.72rem;
+      }
+
+      /* Code Window */
+      .code-window {
+        max-width: 740px;
+        margin: 0 auto;
+        text-align: left;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+      }
+
+      .code-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.02);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .dots {
+        display: flex;
+        gap: 6px;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      .dot-r {
+        background: #ef4444;
+      }
+      .dot-y {
+        background: #eab308;
+      }
+      .dot-g {
+        background: #22c55e;
+      }
+
+      .code-window pre {
+        padding: 20px 22px;
+        font-size: 0.84rem;
+        line-height: 1.65;
+        overflow-x: auto;
+        color: #e4e4e7;
+      }
+
+      .kw {
+        color: #ff7b72;
+      }
+      .dec {
+        color: #10b981;
+      }
+      .cls {
+        color: #79c0ff;
+      }
+      .str {
+        color: #a5d6ff;
+      }
+      .cm {
+        color: #71717a;
+      }
+
+      /* Sections */
+      section {
+        padding: 76px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: clamp(1.85rem, 4vw, 2.75rem);
+        letter-spacing: -0.025em;
+        margin-bottom: 12px;
+      }
+
+      .section-sub {
+        text-align: center;
+        max-width: 600px;
+        margin: 0 auto 48px;
+        color: var(--muted);
+        font-size: 0.975rem;
+      }
+
+      /* Bento Grid */
+      .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .bento-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 24px;
+        transition: border-color 0.2s, transform 0.2s;
+      }
+
+      .bento-card:hover {
+        border-color: var(--border-hover);
+        transform: translateY(-2px);
+      }
+
+      .card-tag {
+        display: inline-block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--teal);
+        margin-bottom: 10px;
+      }
+
+      .bento-card h3 {
+        font-size: 1.05rem;
+        margin-bottom: 8px;
+      }
+
+      .bento-card p {
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+
+      /* Metrics Bar */
+      .metrics-bar {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 32px 24px;
+        text-align: center;
+      }
+
+      .metric-val {
+        font-size: 1.8rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 4px;
+      }
+
+      .metric-lbl {
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      /* Comparison Table */
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.875rem;
+      }
+
+      th,
+      td {
+        padding: 14px 18px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+      }
+
+      th {
+        color: var(--muted);
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      td.yes {
+        color: var(--teal);
+        font-weight: 600;
+      }
+      td.no {
+        color: #52525b;
+      }
+      td.col-nest {
+        background: rgba(240, 20, 74, 0.05);
+      }
+
+      /* Split Section */
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .split h2 {
+        font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+        letter-spacing: -0.025em;
+        margin-bottom: 14px;
+      }
+
+      .split p {
+        color: var(--muted);
+        margin-bottom: 24px;
+      }
+
+      .check-list {
+        list-style: none;
+        display: grid;
+        gap: 12px;
+        font-size: 0.92rem;
+        color: #d4d4d8;
+      }
+
+      .check-list li::before {
+        content: "✓ ";
+        color: var(--teal);
+        font-weight: 700;
+        margin-right: 6px;
+      }
+
+      /* Stack Grid */
+      .stack-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+
+      .stack-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+      }
+
+      .stack-item strong {
+        display: block;
+        font-size: 0.95rem;
+        margin-bottom: 4px;
+      }
+
+      .stack-item span {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      /* CTA */
+      .cta-box {
+        text-align: center;
+        padding: 64px 24px;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        background: radial-gradient(
+          circle at top,
+          rgba(240, 20, 74, 0.1),
+          var(--surface) 60%
+        );
+      }
+
+      .cta-box h2 {
+        font-size: clamp(1.9rem, 4vw, 2.75rem);
+        margin-bottom: 12px;
+      }
+
+      .cta-box p {
+        color: var(--muted);
+        margin-bottom: 28px;
+      }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 56px 0 40px;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr 1fr 1fr;
+        gap: 32px;
+        margin-bottom: 36px;
+      }
+
+      .footer-col h4 {
+        color: var(--text);
+        font-size: 0.85rem;
+        margin-bottom: 12px;
+      }
+
+      .footer-col ul {
+        list-style: none;
+        display: grid;
+        gap: 8px;
+      }
+
+      .footer-col a:hover {
+        color: var(--text);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid var(--border);
+        padding-top: 24px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      @media (max-width: 900px) {
+        .bento-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .metrics-bar,
+        .stack-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .split,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .bento-grid,
+        .metrics-bar,
+        .stack-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href={withBase("/")} class="brand">
+          <img src={withBase("/nestapi_white.svg")} alt="NestAPI" />
+          <span>NestAPI</span>
+          <span class="version-pill">v0.1.0</span>
+        </a>
+        <nav class="nav-links">
+          <a href={withBase("/docs/getting-started")}>Docs</a>
+          <a href={withBase("/docs/modules")}>Guide</a>
+          <a href={withBase("/docs/api-reference")}>API Reference</a>
+          <a href="#benchmarks">Benchmarks</a>
+          <a href="https://github.com/shakib5560/NestAPI" target="_blank" rel="noreferrer">GitHub</a>
+          <a href={withBase("/docs/getting-started")} class="nav-cta">Get Started</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="container hero-content">
+          <img src={withBase("/nestapi_white.svg")} alt="NestAPI Logo" class="hero-logo" />
+          <div class="badge">
+            <span class="badge-dot"></span>
+            <span>v0.1.0 · Now on PyPI: <code>pip install nestapi-framework</code></span>
+          </div>
+
+          <h1>
+            Enterprise <span class="serif-italic">architecture</span><br />for FastAPI
+          </h1>
+
+          <p class="hero-sub">
+            A NestJS-inspired, strictly typed OOP framework on top of FastAPI. Build scalable
+            Python backends with modular DI, Prisma ORM, request-scoped DataLoaders, and native
+            OpenAPI.
+          </p>
+
+          <div class="hero-actions">
+            <a href={withBase("/docs/getting-started")} class="btn-primary">Get Started →</a>
+            <a
+              href="https://github.com/shakib5560/NestAPI"
+              target="_blank"
+              rel="noreferrer"
+              class="btn-secondary"
+            >
+              View on GitHub
+            </a>
+          </div>
+
+          <button class="install-pill" id="copy-pip" type="button">
+            <span>$ pip install nestapi-framework</span>
+            <span class="copy-hint" id="copy-status">Copy</span>
+          </button>
+
+          <div class="code-window">
+            <div class="code-header">
+              <div class="dots">
+                <span class="dot dot-r"></span>
+                <span class="dot dot-y"></span>
+                <span class="dot dot-g"></span>
+              </div>
+              <span>app.py</span>
+              <span>Python 3.11+</span>
+            </div>
+            <pre><code><span class="kw">from</span> nestapi_framework <span class="kw">import</span> AppFactory, Controller, Get, Injectable, Module
+
+<span class="dec">@Injectable</span>()
+<span class="kw">class</span> <span class="cls">GreetingService</span>:
+    <span class="kw">def</span> greet(self, name: str) -> dict[str, str]:
+        <span class="kw">return</span> &#123;<span class="str">"message"</span>: f<span class="str">"Hello, &#123;name&#125;!"</span>&#125;
+
+<span class="dec">@Controller</span>(<span class="str">"/greetings"</span>, tags=[<span class="str">"Greetings"</span>])
+<span class="kw">class</span> <span class="cls">GreetingController</span>:
+    <span class="kw">def</span> __init__(self, service: <span class="cls">GreetingService</span>) -> <span class="kw">None</span>:
+        self._service = service
+
+    <span class="dec">@Get</span>(<span class="str">"/&#123;name&#125;"</span>)
+    <span class="kw">async def</span> say_hello(self, name: str) -> dict[str, str]:
+        <span class="kw">return</span> self._service.greet(name)
+
+<span class="dec">@Module</span>(controllers=[<span class="cls">GreetingController</span>], providers=[<span class="cls">GreetingService</span>])
+<span class="kw">class</span> <span class="cls">AppModule</span>:
+    <span class="kw">pass</span>
+
+app = <span class="cls">AppFactory</span>.create(<span class="cls">AppModule</span>, title=<span class="str">"My NestAPI Service"</span>)</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="container">
+        <h2 class="section-title">
+          Everything you need to build <span class="serif-italic">production</span> APIs
+        </h2>
+        <p class="section-sub">
+          Structured modularity, automatic IoC wiring, and N+1 query protection — without losing
+          FastAPI's speed or Swagger ecosystem.
+        </p>
+
+        <div class="bento-grid">
+          <div class="bento-card">
+            <span class="card-tag">Architecture</span>
+            <h3>Modular Encapsulation</h3>
+            <p>
+              Organize domains with <code>@Module(imports, controllers, providers, exports)</code>
+              and automatic circular module detection.
+            </p>
+          </div>
+          <div class="bento-card">
+            <span class="card-tag">IoC Container</span>
+            <h3>Zero-Boilerplate DI</h3>
+            <p>
+              Type-hint-driven constructor injection supporting <code>SINGLETON</code>,
+              <code>REQUEST</code>, and <code>TRANSIENT</code> scopes plus ABC bindings.
+            </p>
+          </div>
+          <div class="bento-card">
+            <span class="card-tag">Lifecycle & AOP</span>
+            <h3>Guards, Interceptors & Filters</h3>
+            <p>
+              Compose <code>@UseGuards</code>, <code>@UseInterceptors</code>,
+              <code>@UseFilters</code>, and class-based <code>NestMiddleware</code> cleanly.
+            </p>
+          </div>
+          <div class="bento-card">
+            <span class="card-tag">Data Layer</span>
+            <h3>Prisma ORM & @Transactional</h3>
+            <p>
+              Lifecycle-managed <code>PrismaService</code>, generic <code>BaseRepository</code>,
+              and <code>contextvars</code>-propagated interactive transactions.
+            </p>
+          </div>
+          <div class="bento-card">
+            <span class="card-tag">Performance</span>
+            <h3>Zero N+1 Queries</h3>
+            <p>
+              Request-scoped <code>BaseDataLoader</code> batching,
+              <code>QueryProfilerInterceptor</code>, and O(1) cursor-based pagination.
+            </p>
+          </div>
+          <div class="bento-card">
+            <span class="card-tag">Type Safety & Async</span>
+            <h3>Strict DTOs & TaskGroup</h3>
+            <p>
+              <code>BaseDTO</code> (<code>strict=True</code>, <code>camelCase</code> aliases),
+              <code>py.typed</code>, <code>RequestContext</code>, <code>@Timeout</code>, and
+              <code>@Retry</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="container" id="benchmarks">
+        <div class="metrics-bar">
+          <div>
+            <div class="metric-val">~0.14 ms</div>
+            <div class="metric-lbl">DI + RequestContext Overhead</div>
+          </div>
+          <div>
+            <div class="metric-val">21 / 21</div>
+            <div class="metric-lbl">Passing Core & Integration Tests</div>
+          </div>
+          <div>
+            <div class="metric-val">PEP 561</div>
+            <div class="metric-lbl"><code>py.typed</code> + MyPy Strict</div>
+          </div>
+          <div>
+            <div class="metric-val">Python 3.11+</div>
+            <div class="metric-lbl">Native <code>asyncio.TaskGroup</code></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container">
+        <h2 class="section-title">How <span class="serif-italic">NestAPI</span> compares</h2>
+        <p class="section-sub">
+          Get full NestJS-grade structure on top of FastAPI without reinventing your own framework
+          glue.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>NestAPI</th>
+                <th>Vanilla FastAPI</th>
+                <th>Django Ninja</th>
+                <th>Litestar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Module Encapsulation (<code>@Module</code>)</td>
+                <td class="yes col-nest">✓</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+              </tr>
+              <tr>
+                <td>Constructor DI (No <code>Depends()</code>)</td>
+                <td class="yes col-nest">✓</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td>Partial</td>
+              </tr>
+              <tr>
+                <td><code>REQUEST</code> & <code>TRANSIENT</code> Scopes</td>
+                <td class="yes col-nest">✓</td>
+                <td>Manual</td>
+                <td class="no">—</td>
+                <td>Partial</td>
+              </tr>
+              <tr>
+                <td>AOP Guards, Interceptors & Filters</td>
+                <td class="yes col-nest">✓</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td>Guards only</td>
+              </tr>
+              <tr>
+                <td>Prisma <code>@Transactional()</code> (<code>contextvars</code>)</td>
+                <td class="yes col-nest">✓</td>
+                <td class="no">—</td>
+                <td>Django ORM</td>
+                <td class="no">—</td>
+              </tr>
+              <tr>
+                <td>Built-in Request-Scoped DataLoader</td>
+                <td class="yes col-nest">✓</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+              </tr>
+              <tr>
+                <td>N+1 Query Profiler Interceptor</td>
+                <td class="yes col-nest">✓</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+              </tr>
+              <tr>
+                <td>Native FastAPI OpenAPI / Swagger</td>
+                <td class="yes col-nest">✓</td>
+                <td class="yes">✓</td>
+                <td class="yes">✓</td>
+                <td class="yes">✓</td>
+              </tr>
+              <tr>
+                <td>Resource Scaffolding CLI</td>
+                <td class="yes col-nest">✓</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="container">
+        <div class="split">
+          <div>
+            <h2>APIs that feel <span class="serif-italic">natural</span></h2>
+            <p>
+              Keep every FastAPI superpower — Pydantic v2 DTOs, automatic OpenAPI schemas, and
+              async/await — wrapped in clean, testable classes.
+            </p>
+            <ul class="check-list">
+              <li>Automatic constructor injection from Python type hints</li>
+              <li>Native FastAPI <code>Query</code>, <code>Header</code>, <code>Request</code>, and <code>Response</code></li>
+              <li>Strict <code>BaseDTO</code> with automatic <code>camelCase</code> JSON aliasing</li>
+              <li>Declarative <code>@UseGuards</code>, <code>@UseInterceptors</code>, and <code>@UseFilters</code></li>
+              <li>Request-isolated <code>RequestContext</code> across concurrent coroutines</li>
+            </ul>
+          </div>
+
+          <div class="code-window">
+            <div class="code-header">
+              <div class="dots">
+                <span class="dot dot-r"></span>
+                <span class="dot dot-y"></span>
+                <span class="dot dot-g"></span>
+              </div>
+              <span>tasks_controller.py</span>
+              <span>AOP + Pydantic v2</span>
+            </div>
+            <pre><code><span class="dec">@Controller</span>(<span class="str">"/tasks"</span>, tags=[<span class="str">"Tasks"</span>])
+<span class="dec">@UseInterceptors</span>(<span class="cls">TimingInterceptor</span>)
+<span class="dec">@UseFilters</span>(<span class="cls">ValueErrorFilter</span>)
+<span class="kw">class</span> <span class="cls">TasksController</span>:
+    <span class="kw">def</span> __init__(self, tasks_service: <span class="cls">TasksService</span>) -> <span class="kw">None</span>:
+        self._tasks_service = tasks_service
+
+    <span class="dec">@Get</span>(<span class="str">"/"</span>)
+    <span class="kw">async def</span> list_tasks(
+        self, completed: bool | <span class="kw">None</span> = Query(default=<span class="kw">None</span>)
+    ) -> list[<span class="cls">TaskOut</span>]:
+        <span class="kw">return</span> self._tasks_service.list_tasks(completed=completed)
+
+    <span class="dec">@Post</span>(<span class="str">"/"</span>, status_code=201)
+    <span class="dec">@UseGuards</span>(<span class="cls">ApiKeyGuard</span>)
+    <span class="kw">async def</span> create_task(self, body: <span class="cls">CreateTaskDto</span>) -> <span class="cls">TaskOut</span>:
+        <span class="kw">return</span> self._tasks_service.create_task(body)</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="container">
+        <h2 class="section-title">Built on a <span class="serif-italic">proven</span> stack</h2>
+        <p class="section-sub">
+          Battle-tested Python libraries unified under one cohesive object-oriented architecture.
+        </p>
+        <div class="stack-grid">
+          <div class="stack-item">
+            <strong>FastAPI</strong>
+            <span>ASGI routing & OpenAPI 3.1</span>
+          </div>
+          <div class="stack-item">
+            <strong>Pydantic v2</strong>
+            <span>Strict Rust-backed validation</span>
+          </div>
+          <div class="stack-item">
+            <strong>Starlette & Uvicorn</strong>
+            <span>High-speed async HTTP server</span>
+          </div>
+          <div class="stack-item">
+            <strong>Prisma ORM</strong>
+            <span>Type-safe client & transactions</span>
+          </div>
+          <div class="stack-item">
+            <strong>Typer CLI</strong>
+            <span>Project & resource scaffolding</span>
+          </div>
+          <div class="stack-item">
+            <strong>AnyIO & TaskGroup</strong>
+            <span>Structured async concurrency</span>
+          </div>
+          <div class="stack-item">
+            <strong>Ruff</strong>
+            <span>Ultra-fast linting & formatting</span>
+          </div>
+          <div class="stack-item">
+            <strong>MyPy Strict</strong>
+            <span>PEP 561 end-to-end typing</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="container">
+        <div class="cta-box">
+          <h2>Start building <span class="serif-italic">today</span></h2>
+          <p>Scaffold your first modular FastAPI application in seconds.</p>
+          <div class="hero-actions" style="margin-bottom: 0;">
+            <a href={withBase("/docs/getting-started")} class="btn-primary">Read the Docs →</a>
+            <a href={withBase("/docs/example-task-manager")} class="btn-secondary">
+              Explore Task Manager Example
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand" style="margin-bottom: 10px;">
+              <img src={withBase("/nestapi_white.svg")} alt="NestAPI" />
+              <span>NestAPI</span>
+            </div>
+            <p>
+              Enterprise-grade, NestJS-inspired OOP framework for FastAPI. Published on PyPI as
+              <code>nestapi-framework</code>.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Docs</h4>
+            <ul>
+              <li><a href={withBase("/docs/getting-started")}>Getting Started</a></li>
+              <li><a href={withBase("/docs/modules")}>Modules & DI</a></li>
+              <li><a href={withBase("/docs/prisma-orm")}>Prisma ORM</a></li>
+              <li><a href={withBase("/docs/api-reference")}>API Reference</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href={withBase("/docs/n-plus-one-and-pagination")}>N+1 & DataLoader</a></li>
+              <li><a href={withBase("/docs/type-safety")}>Strict DTOs</a></li>
+              <li><a href={withBase("/docs/concurrency")}>Async Concurrency</a></li>
+              <li><a href={withBase("/docs/cli")}>CLI Scaffolding</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Community</h4>
+            <ul>
+              <li><a href="https://github.com/shakib5560/NestAPI">GitHub</a></li>
+              <li><a href="https://pypi.org/project/nestapi-framework/">PyPI</a></li>
+              <li><a href="https://github.com/shakib5560/NestAPI/issues">Issues</a></li>
+              <li><a href="https://github.com/shakib5560/NestAPI/blob/main/LICENSE">MIT License</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 NestAPI Contributors. Released under the MIT License.</span>
+          <span>Python 3.11+ · FastAPI · Pydantic v2</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById("copy-pip");
+      const status = document.getElementById("copy-status");
+      btn?.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText("pip install nestapi-framework");
+          if (status) {
+            status.textContent = "Copied!";
+            setTimeout(() => {
+              status.textContent = "Copy";
+            }, 1800);
+          }
+        } catch {
+          // ignore clipboard errors
+        }
+      });
+    </script>
+  </body>
+</html>
